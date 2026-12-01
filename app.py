@@ -138,7 +138,7 @@ st.markdown(goal("Show how coffee grind size controls flow through a packed bed,
                  "(Corrochano 2015, Moroney 2016, Cameron 2020). The AI operator is the finishing touch: it uses the "
                  "model to choose a recipe."), unsafe_allow_html=True)
 
-VIEWS = ["Plant", "Theory", "Trends", "Packed bed", "Lab notebook", "AI operator", "Presenter", "Engineering notes"]
+VIEWS = ["Plant", "Video", "Theory", "Trends", "Packed bed", "Lab notebook", "AI operator", "Presenter", "Engineering notes"]
 view = st.segmented_control("View", VIEWS, default="Plant", key="view", label_visibility="collapsed") or "Plant"
 
 # ---- Plant
@@ -158,6 +158,16 @@ if view == "Plant":
         st.success("All units normal. The predicted cup is inside the SCA ideal box.")
     st.caption("Values on the diagram are model predictions for the current setpoints. Batches you run in the "
                "control panel add measurement noise and go to the lab notebook.")
+
+# ---- Video: the group's presentation on YouTube
+VIDEO_URL = "https://www.youtube.com/watch?v=CKqDVjtqQwo"
+if view == "Video":
+    st.markdown(label("Presentation · video"), unsafe_allow_html=True)
+    st.markdown("#### Our presentation")
+    _left, _mid, _right = st.columns([1, 6, 1])
+    with _mid:
+        st.video(VIDEO_URL)
+    st.caption(f"Watch on YouTube: {VIDEO_URL}")
 
 # ---- Trends
 if view == "Trends":
